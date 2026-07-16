@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced UI</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background: linear-gradient(120deg, #0a0a0a, #1e3a8a);
+    color:white;
+    overflow-x:hidden;
+    transition: background 0.3s linear;
+}
+
+nav{
+    position:fixed;
+    width:100%;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+    transition:0.4s;
+}
+
+nav.scrolled{
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(10px);
+}
+
+nav ul{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+}
+
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.btn{
+    margin-top:25px;
+    padding:14px 30px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:black;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+.section{
+    padding:120px 40px;
+    text-align:center;
+}
+
+.cards{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:40px;
+}
+
+.card{
+    width:260px;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    max-width:400px;
+    margin:auto;
+}
+
+input, textarea{
+    padding:12px;
+    border:none;
+    border-radius:8px;
+}
+
+.reveal{
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s;
+}
+
+.reveal.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.progress{
+    position:fixed;
+    top:0;
+    left:0;
+    height:4px;
+    background:#00f0ff;
+    width:0%;
+    z-index:2000;
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<nav id="nav">
+<div>Brand</div>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#features">Features</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<div class="hero" id="home">
+<h1 class="reveal">Future UI</h1>
+<p class="reveal">Smooth scrolling experience with dynamic colors</p>
+<button class="btn" onclick="go()">Get Started</button>
+</div>
+
+<div class="section reveal" id="about">
+<h2>About Us</h2>
+<p>We build modern UI with smooth interactions and premium design.</p>
+</div>
+
+<div class="section reveal" id="services">
+<h2>Services</h2>
+<div class="cards">
+<div class="card">💻 Development</div>
+<div class="card">🎨 Design</div>
+<div class="card">⚡ Speed</div>
+</div>
+</div>
+
+<div class="section reveal" id="features">
+<h2>Features</h2>
+<div class="cards">
+<div class="card">⚡ Fast</div>
+<div class="card">📱 Responsive</div>
+<div class="card">🔒 Secure</div>
+</div>
+</div>
+
+<div class="section reveal" id="contact">
+<h2>Contact</h2>
+<form>
+<input type="text" placeholder="Name">
+<input type="email" placeholder="Email">
+<textarea placeholder="Message"></textarea>
+<button class="btn">Send</button>
+</form>
+</div>
+
+<script>
+
+window.addEventListener("scroll",()=>{
+
+if(window.scrollY>50){
+nav.classList.add("scrolled");
+}else{
+nav.classList.remove("scrolled");
+}
+
+document.querySelectorAll(".reveal").forEach(el=>{
+let top=el.getBoundingClientRect().top;
+if(top<window.innerHeight-100){
+el.classList.add("show");
+}
+});
+
+let scroll = window.scrollY;
+let height = document.body.scrollHeight - window.innerHeight;
+let p = scroll / height;
+
+let r = Math.floor(10 + (200 * p));
+let g = Math.floor(10 + (100 * (1-p)));
+let b = Math.floor(40 + (200 * p));
+
+document.body.style.background =
+`linear-gradient(120deg, rgb(${r},${g},${b}), rgb(${b},${r},${g}))`;
+
+document.getElementById("progress").style.width = (p*100)+"%";
+
+});
+
+function go(){
+document.getElementById("about").scrollIntoView({
+behavior:"smooth"
+});
+}
+
+</script>
+
+</body>
+</html>
